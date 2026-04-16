@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Neuroanatomía</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* --- ESTILOS CSS --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #ffeb3b, #fdd835);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-width: 800px;
+            width: 95%;
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+            animation: fadeInUp 0.8s ease-out; /* Animación de entrada */
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .header-top h2 {
+            font-size: 1.4rem;
+            margin: 0;
+            color: #1e3c72;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1));
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .logo:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .welcome-screen h1 {
+            font-size: 3.5rem;
+            margin-top: 20px;
+            color: #1e3c72;
+            text-transform: uppercase;
+            font-weight: 900;
+            animation: tracking-in-expand 0.7s cubic-bezier(0.215, 0.610, 0.355, 1.000) both;
+        }
+
+        @keyframes tracking-in-expand {
+            0% { letter-spacing: -0.5em; opacity: 0; }
+            40% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .welcome-screen p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-weight: 500;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-start {
+            background: #00ff15;
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+            margin-top: 10px;
+            animation: pulse-green 2s infinite; /* Efecto pulso */
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 21, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(0, 255, 21, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 21, 0); }
+        }
+
+        .btn-start:hover {
+            background: #00e613;
+            transform: scale(1.1);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .option-card {
+            background: #fff;
+            border: 3px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: slideIn 0.5s ease-out both;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #3498db;
+            box-shadow: 0 12px 24px rgba(52, 152, 219, 0.3);
+        }
+
+        .option-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: block;
+            pointer-events: none;
+        }
+
+        .option-card span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        .result-table th, .result-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        .result-table th {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.4rem; }
+            .welcome-screen h1 { font-size: 2.2rem; }
+            .logo { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="welcome-screen" class="welcome-screen">
+            <div class="header-top">
+                <img src="https://academia.campusiutecp.com/pluginfile.php/1/theme_moove/logo/1772912910/iutecp%20azul.png" alt="Logo" class="logo">
+                <h2>Fisioterapia</h2>
+            </div>
+            <h1>Vía Piramidal</h1>
+            <p>HOLA!! <br> ES HORA DE PONER A PRUEBA TUS CONOCIMIENTOS APRENDIDOS DE LA VÍA PIRAMIDAL</p>
+            <button class="btn-start" onclick="startQuiz()">INICIAR</button>
+        </div>
+
+        <div id="quiz-content" style="display: none;">
+            <h1 id="question-title">Cargando...</h1>
+            <div class="options-grid" id="options-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                title: "¿Donde nace la vía piramidal?",
+                options: [
+                    { name: "Corteza cerebral", img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400", correct: true },
+                    { name: "Pies", img: "https://cdn.aarp.net/content/dam/aarpe/es/home/salud/enfermedades-y-tratamientos/info-2022/problemas-de-los-pies/_jcr_content/root/container_main/container_body_main/container_body1/container_body_cf/container_image/articlecontentfragment/cfimage.coreimg.50.932.jpeg/content/dam/aarp/health/conditions_treatments/2022/12/1140-bare-feet-on-hardwood-esp.jpg", correct: false },
+                    { name: "Corazón", img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=400", correct: false },
+                    { name: "Pulmones", img: "https://mejorconsalud.as.com/wp-content/uploads/2017/05/C%C3%B3mo-dejar-de-fumar-y-desintoxicar-los-pulmones.jpg?auto=format%2Ccompress&quality=75&width=3840&height=2160&fit=cover&gravity=center&sharp=true&progressive=true", correct: false }
+                ]
+            },
+            {
+                title: "¿En que estructura ocurre la decusación piramidal?",
+                options: [
+                    { name: "Mesencéfalo", img: "https://www.kenhub.com/thumbor/UvASEhN-33Ep7GuvaHZWRCT5si8=/fit-in/800x1600/filters:watermark(/images/logo_url.png,-10,-10,0):background_color(FFFFFF):format(jpeg)/images/article/mesencefalo-es/FZGi6OOL1A2Ph2BJPp5Q_Midbrain_01.png", correct: false },
+                    { name: "Puente de Varolio", img: "https://www.kenhub.com/thumbor/nBWl70Tley_mVaPPxalc2K_fppw=/fit-in/800x1600/filters:watermark(/images/logo_url.png,-10,-10,0):background_color(FFFFFF):format(jpeg)/images/article/puente/4oHXXrjVfbWb3Bm0xF8o6A_OvrpA8gKgEdBcHG1jbtBsA_image1_medial.png", correct: false },
+                    { name: "Bulbo raquídeo", img: "https://www.kenhub.com/thumbor/JIqC_-nEHVtdX_pCvoLDKBa8N-E=/fit-in/413x413/filters:fill(FFFFFF,true):watermark(/images/watermark_only_413.png,0,0,0):watermark(/logos/logo_url_sm.png,-10,-10,0):format(jpeg)/images/learnable/medulla-oblongata/WU0POdK93YLDIPco3Rwb7g_image1_medial.png", correct: true },
+                    { name: "Cerebelo", img: "https://www.kenhub.com/thumbor/-ldgWv9KyV-o38H9KVtbsG-Lsio=/fit-in/413x413/filters:fill(FFFFFF,true):watermark(/images/watermark_only_413.png,0,0,0):watermark(/logos/logo_url_sm.png,-10,-10,0):format(jpeg)/images/learnable/cerebellum/gb3g875wc16BYZDIAP6c7g_Cerebellum_1.png", correct: false }
+                ]
+            },
+            {
+                title: "¿Cual es la funcion principal de la via piramidal?",
+                options: [
+                    { name: "Regula la temperatura corporal", img: "https://www.clarin.com/img/2023/04/27/P6vUAv3Jw_2000x1500__1.jpg", correct: false },
+                    { name: "Procesa estimulos visuales", img: "https://www.upm.es/sfs/Rectorado/Gabinete%20del%20Rector/Notas%20de%20Prensa/2019/02/imagenes/ojo.jpg", correct: false },
+                    { name: "Control de la frecuencia cardíaca", img: "https://cdn-prod.medicalnewstoday.com/content/images/articles/321/321310/person-lowering-their-heart-rate-with-fingers-on-wrist-to-measure-pulse.jpg", correct: false },
+                    { name: "Movimientos voluntarios", img: "https://images.unsplash.com/photo-1552422535-c45813c61732?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8", correct: true }
+                ]
+            },
+            {
+                title: "¿Que otro nombre recibe la vía piramidal?",
+                options: [
+                    { name: "Rubroespinal", img: "https://cdn1.imaios.com/i/imaios-images/web/images/eanatomy/modules/cerveau-anatomie/images/v4/e38ae82e0c18bcc568339c5c6520be33e4174583c4ac9108c34a19a37342fa59?ar=640:670&bg=FFFFFF&fit=crop&p=MTAzNCw3NzI&t=VHJhY3RvIHJ1YnJvZXNwaW5hbA&tx=1034&ty=772&w=350&wk=1&s=0398399b356365e98ee33d76e8a52997", correct: false },
+                    { name: "Tracto retículoespinal", img: "https://o.quizlet.com/PevZLWunBoeOk7uGFFhk2A_b.png", correct: false },
+                    { name: "Tracto Corticoespinal", img: "https://www.lifeder.com/wp-content/uploads/2022/09/via-piramidal.jpg", correct: true },
+                    { name: "Tracto Vestíbuloespinal", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqg68anhk1wdFmvc0ecExVkOxzEa3yviRQjw&s", correct: false }
+                ]
+            },
+            {
+                title: "¿Que parte del cuerpo se afecta más si se daña la vía piramidal? ",
+                options: [
+                    { name: "ejemplo1El estómago", img: "https://thumbs.dreamstime.com/z/ilustraci%C3%B3n-de-un-est%C3%B3mago-humano-que-muestra-anatom%C3%ADa-interna-y-vasos-sangu%C3%ADneos-detallada-revela-su-estructura-sistema-400775296.jpg", correct: false },
+                    { name: "Manos y dedos", img: "https://thumbs.dreamstime.com/b/pulsaci%C3%B3n-del-dedo-de-la-mano-en-un-gesto-delicado-que-muestra-movimiento-sutil-y-una-interacci%C3%B3n-soft-extendido-puntos-dedos-389169338.jpg?w=768", correct: true },
+                    { name: "Los Ojos", img: "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/12D1F/production/_105478077_10b7b7ca-ad7a-4bbb-bbdc-6f9e2161f18f.jpg.webp", correct: false },
+                    { name: "Los oídos", img: "https://www.centroaudicion.com/wp-content/uploads/2016/04/33658622_l-1000x1000.jpg", correct: false }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+
+        function startQuiz() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('quiz-content').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            const titleElement = document.getElementById('question-title');
+            const gridElement = document.getElementById('options-grid');
+
+            titleElement.innerText = currentQuestion.title;
+            gridElement.innerHTML = '';
+
+            currentQuestion.options.forEach((option, index) => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                // Añadimos un pequeño retraso de animación para cada tarjeta
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <img src="${option.img}" alt="${option.name}">
+                    <span>${option.name}</span>
+                `;
+                card.onclick = () => handleSelection(option);
+                gridElement.appendChild(card);
+            });
+        }
+
+        function handleSelection(selectedOption) {
+            const currentQuestion = questions[currentQuestionIndex];
+            const correctOption = currentQuestion.options.find(opt => opt.correct);
+
+            if (selectedOption.correct) {
+                score += 10;
+                correctAnswers++;
+                Swal.fire({
+                    title: '¡Correcto! (+10 pts)',
+                    text: 'Muy bien hecho.',
+                    icon: 'success',
+                    confirmButtonText: 'Continuar',
+                    confirmButtonColor: '#2ecc71'
+                }).then(() => {
+                    nextQuestion();
+                });
+            } else {
+                score -= 5;
+                incorrectAnswers++;
+                Swal.fire({
+                    title: 'Incorrecto (-5 pts)',
+                    html: `La opción correcta era: <b>${correctOption.name}</b>`,
+                    icon: 'error',
+                    confirmButtonText: 'Siguiente pregunta',
+                    confirmButtonColor: '#e74c3c'
+                }).then(() => {
+                    nextQuestion();
+                });
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            const tableHtml = `
+                <table class="result-table">
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Resultado</th>
+                    </tr>
+                    <tr>
+                        <td>Puntuación Final</td>
+                        <td><b>${score}</b></td>
+                    </tr>
+                    <tr>
+                        <td>Aciertos</td>
+                        <td style="color: green;">${correctAnswers}</td>
+                    </tr>
+                    <tr>
+                        <td>Errores</td>
+                        <td style="color: red;">${incorrectAnswers}</td>
+                    </tr>
+                </table>
+            `;
+
+            Swal.fire({
+                title: '¡Cuestionario Finalizado!',
+                html: tableHtml,
+                icon: 'info',
+                confirmButtonText: 'Reiniciar',
+                confirmButtonColor: '#3498db'
+            }).then(() => {
+                location.reload();
+            });
+        }
+    </script>
+</body>
+</html>
